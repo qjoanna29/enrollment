@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lessons &mdash; CTU Enrollment System</title>
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .wrap{max-width:860px;margin:0 auto;padding:40px 20px;}
+  .lesson{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin-bottom:16px;}
+  .lesson h3{margin-bottom:6px;}
+  pre{background:#0B3324;color:#DDEAE1;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;}
+  .out{margin-top:10px;font-size:13px;background:var(--green-100);padding:10px 12px;border-radius:6px;min-height:20px;white-space:pre-wrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="index.html">&larr; Back to Enrollment System</a></p>
+  <h1>JavaScript Lessons</h1>
+  <p>Topics used in this project.</p>
+
+  <div class="lesson"><h3>1. Arrays</h3><p>Lists of records, e.g. <code>DB.users</code>, <code>DB.courses</code>, filtered with <code>filter()</code> and <code>map()</code>.</p></div>
+  <div class="lesson"><h3>2. Objects</h3><p>Each student, course and enrollment is an object with properties.</p></div>
+  <div class="lesson"><h3>3. Functions</h3><p>Reusable blocks like <code>render()</code>, <code>handleLogin()</code> and <code>uid()</code>.</p></div>
+
+  <div class="lesson">
+    <h3>4. Factory</h3>
+    <p>One place that builds every kind of record (<code>js/factory.js</code>).</p>
+<pre>const stu = EntityFactory.create('student', {
+  username: 'maria', name: 'Maria Santos',
+  program: 'BSIT', yearLevel: 1
+});</pre>
+    <button class="btn btn-primary btn-sm" onclick="demoFactory()">Run demo</button>
+    <div class="out" id="factoryOut"></div>
+  </div>
+
+  <div class="lesson"><h3>5. JavaScript Basics (Variables)</h3><p><code>const</code>, <code>let</code>, strings, numbers and booleans, e.g. <code>const SCHOOL_YEAR = '2026-2027'</code>.</p></div>
+
+  <div class="lesson">
+    <h3>6. Singleton Pattern</h3>
+    <p>Only one <code>DataStore</code> ever exists (<code>js/singleton.js</code>).</p>
+<pre>const a = DataStore.getInstance();
+const b = DataStore.getInstance();
+console.log(a === b); // true</pre>
+    <button class="btn btn-primary btn-sm" onclick="demoSingleton()">Run demo</button>
+    <div class="out" id="singletonOut"></div>
+  </div>
+</div>
+
+<script src="js/factory.js"></script>
+<script src="js/singleton.js"></script>
+<script>
+  // Minimal helpers the factory needs on this page
+  const STORE_KEY = 'ctu_ems_lessons_demo';
+  const SCHOOL_YEAR = '2026-2027', CURRENT_SEM = '1st Semester';
+  function uid(p){ return p + '_' + Math.random().toString(36).slice(2,8); }
+  function nowISO(){ return new Date().toISOString(); }
+  function genStudentNo(){ return '26-0001-' + Math.floor(100 + Math.random()*899); }
+  function seedData(){ return { users: [] }; }
+
+  function demoFactory(){
+    const stu = EntityFactory.create('student', {username:'maria', name:'Maria Santos', program:'BSIT', yearLevel:1});
+    const crs = EntityFactory.create('course', {code:'IT101', title:'Intro to Computing', units:3, program:'BSIT', yearLevel:1, schedule:'MWF 8-9AM', room:'Lab 1', slots:35});
+    document.getElementById('factoryOut').textContent =
+      'Student: ' + stu.name + ' (' + stu.studentNo + ')\nCourse: ' + crs.code + ' - ' + crs.title;
+  }
+  function demoSingleton(){
+    const a = DataStore.getInstance();
+    const b = DataStore.getInstance();
+    document.getElementById('singletonOut').textContent = 'a === b  ->  ' + (a === b);
+  }
+</script>
+</body>
+</html>
